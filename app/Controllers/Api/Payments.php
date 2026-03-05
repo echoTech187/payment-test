@@ -15,14 +15,14 @@ class Payments extends BaseController
         $json = $this->request->getJSON();
 
         if (!$json) {
-            return $this->failValidationError('Invalid JSON');
+            return $this->failValidationErrors('Invalid JSON');
         }
 
         $transactionId = $json->transaction_id ?? null;
         $paymentMethod = $json->payment_method ?? null;
 
         if (!$transactionId || !$paymentMethod) {
-            return $this->failValidationError('transaction_id and payment_method are required');
+            return $this->failValidationErrors('transaction_id and payment_method are required');
         }
 
         $db = \Config\Database::connect();

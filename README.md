@@ -59,6 +59,11 @@ php spark serve
 ```
 The application will be accessible at `http://localhost:8080`.
 
+## Postman Collection
+
+A Postman collection is included in the root directory: `Payment_Gateway_API.postman_collection.json`. 
+You can import this directly into Postman to test all endpoints. It includes pre-configured environment variables for `base_url` and `api_key`.
+
 ## Example API Requests
 
 All requests must include the `X-API-KEY` header for authentication.

@@ -15,7 +15,7 @@ class Transactions extends BaseController
         $json = $this->request->getJSON();
 
         if (!$json) {
-            return $this->failValidationError('Invalid JSON');
+            return $this->failValidationErrors('Invalid JSON');
         }
 
         $merchantId = $json->merchant_id ?? null;
@@ -24,11 +24,11 @@ class Transactions extends BaseController
         $currency = $json->currency ?? 'IDR';
 
         if (!$merchantId || !$orderId) {
-            return $this->failValidationError('merchant_id and order_id are required');
+            return $this->failValidationErrors('merchant_id and order_id are required');
         }
 
         if ($amount <= 0) {
-            return $this->failValidationError('amount must be greater than 0');
+            return $this->failValidationErrors('amount must be greater than 0');
         }
 
         $transactionModel = new TransactionModel();
