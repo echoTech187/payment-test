@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "864f8ffef1faea216f7692169e303515",
+    "content-hash": "93b5c90e7575111bb46d10ee7ba8c7a1",
     "packages": [
         {
-            "name": "codeigniter4/codeigniter4",
-            "version": "dev-develop",
+            "name": "codeigniter4/framework",
+            "version": "v4.7.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/codeigniter4/CodeIgniter4.git",
-                "reference": "df5ad3ca92a9639347555ddc6979884f2218bd41"
+                "url": "https://github.com/codeigniter4/framework.git",
+                "reference": "e7753bc03f8b74af428f46b5e2bb74925487c930"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/codeigniter4/CodeIgniter4/zipball/df5ad3ca92a9639347555ddc6979884f2218bd41",
-                "reference": "df5ad3ca92a9639347555ddc6979884f2218bd41",
+                "url": "https://api.github.com/repos/codeigniter4/framework/zipball/e7753bc03f8b74af428f46b5e2bb74925487c930",
+                "reference": "e7753bc03f8b74af428f46b5e2bb74925487c930",
                 "shasum": ""
             },
             "require": {
@@ -27,23 +27,15 @@
                 "php": "^8.2",
                 "psr/log": "^3.0"
             },
-            "replace": {
-                "codeigniter4/framework": "self.version"
-            },
             "require-dev": {
-                "codeigniter/phpstan-codeigniter": "^1.5",
+                "codeigniter/coding-standard": "^1.7",
                 "fakerphp/faker": "^1.24",
+                "friendsofphp/php-cs-fixer": "^3.47.1",
                 "kint-php/kint": "^6.1",
                 "mikey179/vfsstream": "^1.6.12",
-                "nexusphp/tachycardia": "^2.0",
-                "phpstan/extension-installer": "^1.4",
-                "phpstan/phpstan": "^2.1.36",
-                "phpstan/phpstan-strict-rules": "^2.0",
-                "phpunit/phpcov": "^9.0.2 || ^10.0",
+                "nexusphp/cs-config": "^3.6",
                 "phpunit/phpunit": "^10.5.16 || ^11.2",
-                "predis/predis": "^3.0",
-                "rector/rector": "2.3.8",
-                "shipmonk/phpstan-baseline-per-identifier": "^2.0"
+                "predis/predis": "^3.0"
             },
             "suggest": {
                 "ext-apcu": "If you use Cache class ApcuHandler",
@@ -69,75 +61,16 @@
                 "ext-sqlsrv": "If you use SQL Server",
                 "ext-xdebug": "If you use CIUnitTestCase::assertHeaderEmitted()"
             },
-            "default-branch": true,
             "type": "project",
-            "extra": {
-                "branch-alias": {
-                    "dev-*": "4.6.x-dev"
-                }
-            },
             "autoload": {
                 "psr-4": {
                     "CodeIgniter\\": "system/"
                 },
                 "exclude-from-classmap": [
-                    "**/Database/Migrations/**",
-                    "system/ThirdParty/**",
-                    "tests/system/Config/fixtures/**"
+                    "**/Database/Migrations/**"
                 ]
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "CodeIgniter\\": "tests/system/",
-                    "Utils\\": "utils/src/"
-                }
-            },
-            "scripts": {
-                "post-update-cmd": [
-                    "CodeIgniter\\ComposerScripts::postUpdate"
-                ],
-                "post-autoload-dump": [
-                    "@composer update --ansi --working-dir=utils"
-                ],
-                "analyze": [
-                    "Composer\\Config::disableProcessTimeout",
-                    "@phpstan:check",
-                    "vendor/bin/rector process --dry-run"
-                ],
-                "cs": [
-                    "Composer\\Config::disableProcessTimeout",
-                    "utils/vendor/bin/php-cs-fixer check --ansi --verbose --diff --config=.php-cs-fixer.user-guide.php",
-                    "utils/vendor/bin/php-cs-fixer check --ansi --verbose --diff --config=.php-cs-fixer.no-header.php",
-                    "utils/vendor/bin/php-cs-fixer check --ansi --verbose --diff --config=.php-cs-fixer.tests.php",
-                    "utils/vendor/bin/php-cs-fixer check --ansi --verbose --diff"
-                ],
-                "cs-fix": [
-                    "Composer\\Config::disableProcessTimeout",
-                    "utils/vendor/bin/php-cs-fixer fix --ansi --verbose --diff --config=.php-cs-fixer.user-guide.php",
-                    "utils/vendor/bin/php-cs-fixer fix --ansi --verbose --diff --config=.php-cs-fixer.no-header.php",
-                    "utils/vendor/bin/php-cs-fixer fix --ansi --verbose --diff --config=.php-cs-fixer.tests.php",
-                    "utils/vendor/bin/php-cs-fixer fix --ansi --verbose --diff"
-                ],
-                "metrics": [
-                    "utils/vendor/bin/phpmetrics --config=phpmetrics.json"
-                ],
-                "phpstan:baseline": [
-                    "phpstan analyse --ansi --generate-baseline=utils/phpstan-baseline/loader.neon",
-                    "split-phpstan-baseline utils/phpstan-baseline/loader.neon"
-                ],
-                "phpstan:check": [
-                    "vendor/bin/phpstan analyse --verbose --ansi --memory-limit=512M"
-                ],
-                "sa": [
-                    "@analyze"
-                ],
-                "style": [
-                    "@cs-fix"
-                ],
-                "test": [
-                    "phpunit"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -145,11 +78,10 @@
             "homepage": "https://codeigniter.com",
             "support": {
                 "forum": "https://forum.codeigniter.com/",
-                "source": "https://github.com/codeigniter4/CodeIgniter4",
                 "slack": "https://codeigniterchat.slack.com",
-                "issues": "https://github.com/codeigniter4/CodeIgniter4/issues"
+                "source": "https://github.com/codeigniter4/CodeIgniter4"
             },
-            "time": "2026-03-03T18:29:34+00:00"
+            "time": "2026-02-01T20:39:35+00:00"
         },
         {
             "name": "codeigniter4/translations",
@@ -2221,10 +2153,8 @@
         }
     ],
     "aliases": [],
-    "minimum-stability": "dev",
-    "stability-flags": {
-        "codeigniter4/codeigniter4": 20
-    },
+    "minimum-stability": "stable",
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
