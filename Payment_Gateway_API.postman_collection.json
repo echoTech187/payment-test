@@ -1,0 +1,166 @@
+{
+    "info": {
+        "_postman_id": "e9e4f509-3224-4f01-90a6-f286b24cbab1",
+        "name": "Payment Gateway API Test",
+        "description": "Postman collection for Payment Gateway API Test (CodeIgniter 4)\n\nEnvironment variables needed:\n- `base_url`: http://localhost:8080\n- `api_key`: secret-api-key-123",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Create Transaction",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "X-API-KEY",
+                        "value": "{{api_key}}",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"merchant_id\": \"M123\",\n    \"order_id\": \"ORDER-001\",\n    \"amount\": 150000,\n    \"currency\": \"IDR\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/transactions",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "transactions"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "2. Process Payment",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "X-API-KEY",
+                        "value": "{{api_key}}",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"transaction_id\": \"TXN_REPLACE_ME\",\n    \"payment_method\": \"QRIS\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/payments",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "payments"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "2. Process Payment (Simulate Failure)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "X-API-KEY",
+                        "value": "{{api_key}}",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"transaction_id\": \"TXN_REPLACE_ME\",\n    \"payment_method\": \"FAILED_TEST\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/payments",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "payments"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "3. Get Transaction Status",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "X-API-KEY",
+                        "value": "{{api_key}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/transactions/TXN_REPLACE_ME",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "transactions",
+                        "TXN_REPLACE_ME"
+                    ]
+                }
+            },
+            "response": []
+        }
+    ],
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8080",
+            "type": "string"
+        },
+        {
+            "key": "api_key",
+            "value": "secret-api-key-123",
+            "type": "string"
+        }
+    ]
+}
