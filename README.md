@@ -1,44 +1,44 @@
 # Payment Gateway API
 
-This repository contains the implementation of a Payment Gateway API test using CodeIgniter 4 and MySQL.
+Repositori ini berisi implementasi tes API Payment Gateway menggunakan CodeIgniter 4 dan MySQL.
 
-## Features
+## Fitur-Fitur
 
-- **Store Transactions**: Create transaction endpoints with idempotency handling.
-- **Process Payments**: Process payments securely with race-condition prevention using database row-locking (`SELECT ... FOR UPDATE`).
-- **Transaction Status**: Retrieve transaction details.
-- **Merchant Authentication**: Secure endpoints with API keys via `X-API-KEY` header.
+- **Store Transactions**: Endpoint untuk membuat transaksi dengan penanganan *idempotency*.
+- **Process Payments**: Memproses pembayaran secara aman dan mencegah *race-condition* menggunakan penguncian baris di database (`SELECT ... FOR UPDATE`).
+- **Transaction Status**: Melihat status dan detail dari transaksi.
+- **Merchant Authentication**: Mengamankan endpoint dengan pengecekan *API key* melalui *header* `X-API-KEY`.
 
-## Setup Instructions
+## Instruksi Setup
 
-### Prerequisites
+### Prasyarat
 - PHP 8+
 - Composer
 - MySQL / MariaDB
 
-### 1. Installation
-Clone the repository, then install the dependencies via Composer if necessary:
+### 1. Instalasi
+Silakan *clone repository* ini, lalu instal semua *dependency* melalui Composer:
 
 ```bash
 composer install
 ```
 
-### 2. Database Setup
+### 2. Konfigurasi Database
 
-Create a database named `payment_test` (or your preferred name) and import the provided schema:
+Buatlah sistem database bernama `payment_test` (atau nama lain sesuai preferensi Anda), lalu *import* skema yang sudah disediakan:
 
 ```bash
 mysql -u root -p < database.sql
 ```
 
-The `database.sql` script also inserts a default test merchant:
+Script `database.sql` ini juga sudah otomatis memasukkan data *merchant* uji coba (sebagai *seeder* default):
 - **Merchant ID**: M123
 - **Name**: Test Merchant 1
 - **API Key**: `secret-api-key-123`
 
-### 3. Environment Configuration
+### 3. Konfigurasi Environment
 
-Copy `env` to `.env` and configure your database connection parameters:
+Salin file `env` menjadi `.env`, lalu atur parameter koneksi database Anda di dalamnya:
 
 ```ini
 CI_ENVIRONMENT = development
@@ -50,24 +50,24 @@ database.default.password = root
 database.default.DBDriver = MySQLi
 ```
 
-### 4. Running the Application
+### 4. Menjalankan Aplikasi
 
-You can use the built-in PHP development server provided by CodeIgniter 4:
+Anda dapat menggunakan *development server* bawaan PHP yang disediakan oleh CodeIgniter 4:
 
 ```bash
 php spark serve
 ```
-The application will be accessible at `http://localhost:8080`.
+Aplikasi API akan aktif dan bisa diakses di `http://localhost:8080`.
 
 ## Postman Collection
 
-A Postman collection is included in the root directory: `Payment_Gateway_API.postman_collection.json`. 
-You can import this directly into Postman to test all endpoints. It includes pre-configured environment variables for `base_url` and `api_key`.
+Penyediaan Postman Collection sudah mencakup ke dalam *root directory*: `Payment_Gateway_API.postman_collection.json`. 
+Anda bisa langsung melakukan *import* file ini ke Postman Anda untuk menguji semua endpoint. JSON tersebut sudah termasuk *Environment Variables* bawaan untuk `base_url` dan `api_key`.
 
-## Example API Requests
+## Contoh API Requests
 
-All requests must include the `X-API-KEY` header for authentication.
-Use the test API key: `secret-api-key-123`
+Semua request wajib melampirkan header `X-API-KEY` untuk otentikasi *merchant*.
+Gunakan kunci API uji coba ini: `secret-api-key-123`
 
 ### 1. Create Transaction (Idempotent)
 
@@ -83,7 +83,7 @@ curl -X POST http://localhost:8080/api/transactions \
   }'
 ```
 
-**Expected Response:**
+**Ekspektasi Response:**
 ```json
 {
   "transaction_id": "TXN...",
@@ -91,7 +91,7 @@ curl -X POST http://localhost:8080/api/transactions \
 }
 ```
 
-*Note: Sending the exact same request again will return the existing pending transaction rather than creating a duplicate.*
+*Catatan Penting: Mengirim request yang persis sama / ganda tidak akan membuat transaksi tereksekusi dua kali ke dalam database (duplicate index mencegah hal itu), dan justru akan mengembalikan transaksi berstatus pending (Tertunda) yang aslinya.*
 
 ### 2. Process Payment
 
@@ -100,12 +100,12 @@ curl -X POST http://localhost:8080/api/payments \
   -H "Header: X-API-KEY: secret-api-key-123" \
   -H "Content-Type: application/json" \
   -d '{
-    "transaction_id": "TXN... (Use ID from step 1)",
+    "transaction_id": "TXN... (Gunakan ID dari langkah 1)",
     "payment_method": "QRIS"
   }'
 ```
 
-**Expected Response:**
+**Ekspektasi Response:**
 ```json
 {
   "transaction_id": "TXN...",
@@ -113,7 +113,7 @@ curl -X POST http://localhost:8080/api/payments \
 }
 ```
 
-*Bonus Test*: If you send `"payment_method": "FAILED_TEST"`, the payment will be marked as `FAILED`.
+*Bonus Test*: Apabila Anda melakukan send payload dengan `"payment_method": "FAILED_TEST"`, status pembayaran seketika akan mensimulasikan kegagalan transaksi dan disimpan dengan label `FAILED`.
 
 ### 3. Get Transaction Status
 
@@ -122,7 +122,7 @@ curl -X GET http://localhost:8080/api/transactions/TXN... \
   -H "Header: X-API-KEY: secret-api-key-123"
 ```
 
-**Expected Response:**
+**Ekspektasi Response:**
 ```json
 {
   "transaction_id": "TXN...",
@@ -137,4 +137,4 @@ curl -X GET http://localhost:8080/api/transactions/TXN... \
 ```
 
 ## Logging
-Detailed logs of requests, transaction status changes, and errors can be found in `writable/logs/`.
+Metode log riwayat pencatatan sistem (pembuatan transaksi, penugasan berhasilnya tagihan, simulasi kegagalan tagihan, dll) dapat diakses dengan membuka susunan *folder* di `writable/logs/`.
